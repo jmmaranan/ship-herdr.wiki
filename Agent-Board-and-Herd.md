@@ -1,0 +1,37 @@
+# Agent Board & HERD Triage
+
+Supervise multiple parallel coding agents without losing track of prompts, errors, or long-running turns.
+
+---
+
+## Agent Board View (`prefix+i`)
+
+Press **`prefix+i`** (or click the status-bar unread alert badge) to open the Kanban **Agent Board View**, organizing live agents into 4 columns:
+
+1. **Needs You** (`blocked` / `error`) — agents waiting on approval or hit an error
+2. **Working** — actively running turns with live elapsed timers
+3. **Done** — finished turns with unread output
+4. **Idle** — quiet agents
+
+On narrow/mobile screens (`< 80` cols), the 4 columns switch to a clean 4-way segmented tab strip.
+
+### Board & HERD Triage Shortcuts
+
+| Key | Action |
+| --- | --- |
+| `↵` (Enter) | Jump directly to the agent's pane |
+| `y` / `n` | Send quick Approve (`y`) / Reject (`n`) to a blocked agent |
+| `r` | Open inline Quick Reply prompt (prefills failed `first_message` tasks if any) |
+| `c` | Interrupt (`hc interrupt`) a working agent |
+| `e` | **Settle / Unsettle** — move a finished agent into the collapsible `SHELVED` section |
+| `z` | **Snooze** — cycle snooze (`+15m` / `+1h` / until status changes) to suppress alerts |
+| `S` / `a` | Toggle Shelved view / All agents in Board View |
+| `*` / `u` | Pin agent (`herdr.pinned`) / Toggle read-unread (`herdr.seen`) |
+
+---
+
+## Glanceable Pane & Tab Indicators
+
+- **Live Working Timers:** Active working panes show elapsed time (`42s`, `3m`) in the pane header right badge and in desktop tab pills (tracking the focused working pane or longest-running pane in the tab).
+- **Model Tags:** Panes launched with a verified `--model` flag display the model tag in the pane header (`42s · opus · t1`), progressively collapsing on narrow panes so the centered title stays readable.
+- **Optional Inactive-Pane Dimming:** Enable `dim_inactive_panes = true` in `config.toml` (or **Settings → Dim inactive panes**) to subtly dim unfocused split panes while keeping `blocked` and `error` panes bright.
