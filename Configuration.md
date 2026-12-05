@@ -82,6 +82,18 @@ model_flag = "-"
 # 4. Hide an agent from the Launcher
 [agents.aider]
 disabled = true
+
+# 5. Customize agent session resume templates ({id} placeholder)
+[agents.my_agent]
+run = ["my-agent"]
+resume_args = ["--thread", "{id}"]    # ["-" ] disables exact-ID resume
+continue_args = ["--continue"]        # sole-pane fallback when no ID is known
+```
+
+Top-level session recovery options in `config.toml` (also editable in **Settings**):
+```toml
+resume_agents = "prompt"    # "prompt" (default), "auto" (staggered), or "off"
+resume_delay_ms = 150       # stagger delay between auto-resumed agents (0..5000 ms)
 ```
 
 ---

@@ -96,6 +96,29 @@ Checks performed:
 
 ---
 
+## Hybrid Agent Session Resume (`OSC 7577` + Fallback)
+
+Recover interrupted coding agents after a machine reboot or `herdr-core` restart:
+
+```sh
+# Install Claude Code's SessionStart hook (~/.claude/settings.json)
+ship hook install claude            # supports --dry-run, uninstall, status
+
+# Emit signed OSC 7577 report (when $OSC7577_TOKEN is set) + ship.resume_* labels
+ship resume-emit --agent claude --session <id> -- claude --resume <id>
+ship resume-emit --from-claude-hook
+
+# Resume interrupted panes in a running ship session (Layer 2 fallback)
+ship resume                         # all safely resumable panes
+ship resume t5t                     # one specific terminal
+ship do agent.resume --terminal t5t
+```
+
+- **Layer 1 (`OSC 7577`):** When `$OSC7577_TOKEN` is set, `herdr-core` recovers the agent natively via `hc __resume` before `ship` even attaches.
+- **Layer 2 (Fallback):** When a kept terminal comes back at a bare shell, `ship` uses config-driven `resume_args` / `continue_args` templates (`resume_agents = "prompt"` by default, or `"auto"` / `"off"`), with a collision guard that never runs `--continue` across sibling panes sharing the same folder without exact session IDs.
+
+---
+
 ## Shell Completions
 
 ```sh

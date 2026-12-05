@@ -22,6 +22,7 @@ On narrow/mobile screens (`< 80` cols), the 4 columns switch to a clean 4-way se
 | `↵` (Enter) | Jump directly to the agent's pane |
 | `y` / `n` | Send quick Approve (`y`) / Reject (`n`) to a blocked agent |
 | `r` | Open inline Quick Reply prompt (prefills failed `first_message` tasks if any) |
+| `R` | **Resume Interrupted Agent** — resumes a pane interrupted by a reboot/restart (Board & Pane Menu; `m` in HERD row actions; `NeedsPick` sibling panes sharing a folder without a session ID never auto-collide) |
 | `c` | Interrupt (`hc interrupt`) a working agent |
 | `e` | **Settle / Unsettle** — move a finished agent into the collapsible `SHELVED` section |
 | `z` | **Snooze** — cycle snooze (`+15m` / `+1h` / until status changes) to suppress alerts |
