@@ -35,6 +35,31 @@ ship unread t7 --off
 
 ---
 
+## Interactive Prompts & Skill Install (`ship prompt`, `ship pick`, `ship skill`)
+
+Scripts and coding agents running inside `ship` can prompt the user via TUI modals and install/update the `ship-herdr` agent skill:
+
+```sh
+# Prompt for a line of text (outputs plain text even when piped; --json for structured output)
+TAG=$(ship prompt --title "Release" --default "v0.3.7" "Tag version?")
+
+# Present a filterable picker modal (positional choices or newline-delimited stdin)
+ENV=$(ship pick --title "Deploy" dev staging prod)
+BRANCH=$(git branch --format='%(refname:short)' | ship pick --title "Switch branch")
+
+# Cancelled prompts exit with status 130 (errors/timeouts exit 1)
+
+# Install or update the ship-herdr runtime agent skill (SKILL.md)
+ship skill install                     # auto-detects installed agent config dirs
+ship skill install --target all        # installs to ~/.claude/skills/ship-herdr and ~/.agents/skills/ship-herdr
+ship skill install --target agy        # Antigravity (~/.gemini/config/skills/ship-herdr/SKILL.md)
+ship skill install --target gemini     # Gemini CLI (~/.gemini/skills/ship-herdr/SKILL.md)
+ship skill install --dir ./my-skills   # explicit destination (refuses to overwrite non-ship-herdr files without --force)
+ship skill print                       # prints embedded skill guide (same as ship --skill)
+```
+
+---
+
 ## Generic Action Runner (`ship do`)
 
 Every TUI action is exposed via `ship do <command>` (inspect offline with `ship commands`):

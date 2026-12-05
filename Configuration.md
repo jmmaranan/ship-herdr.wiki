@@ -1,6 +1,6 @@
 # Configuration & Custom Agents
 
-`ship-herdr` stores global settings at **`~/.config/ship-herdr/config.toml`** (respecting `$XDG_CONFIG_HOME`). You can edit most settings live via **`prefix+s`** (Settings) and **`prefix+?`** (Keybindings Editor), or reload manual edits with **`prefix+Shift+R`**.
+`ship-herdr` stores global settings at **`~/.config/ship-herdr/config.toml`** (respecting `$XDG_CONFIG_HOME`). You can edit most settings live via **`prefix+s`** (Settings) and **`prefix+?`** (Keybindings Editor), or edit `config.toml` directly — **`ship` automatically hot-reloads external edits** (debounced, atomic-rename safe, zero idle CPU, and deferred while Settings or dirty Keybindings is open). Broken TOML files preserve your previous working config and surface a diagnostic toast. Manual reload is still available via **`prefix+Shift+R`**.
 
 ---
 
@@ -35,7 +35,7 @@ editor = ""                   # defaults to $VISUAL / $EDITOR
 
 ## Custom Agents & Overrides (`[agents.<key>]`)
 
-Add brand-new coding agents or override/fix built-in agent CLI flags without modifying Go code. Changes take effect immediately on **`prefix+Shift+R`** (or restart) and are validated by **`ship doctor`**.
+Add brand-new coding agents or override/fix built-in agent CLI flags without modifying Go code. Changes auto-reload live when saved (or on **`prefix+Shift+R`**) and are validated by **`ship doctor`**.
 
 ### Field Reference
 

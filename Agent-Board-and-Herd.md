@@ -35,3 +35,13 @@ On narrow/mobile screens (`< 80` cols), the 4 columns switch to a clean 4-way se
 - **Live Working Timers:** Active working panes show elapsed time (`42s`, `3m`) in the pane header right badge and in desktop tab pills (tracking the focused working pane or longest-running pane in the tab).
 - **Model Tags:** Panes launched with a verified `--model` flag display the model tag in the pane header (`42s · opus · t1`), progressively collapsing on narrow panes so the centered title stays readable.
 - **Optional Inactive-Pane Dimming:** Enable `dim_inactive_panes = true` in `config.toml` (or **Settings → Dim inactive panes**) to subtly dim unfocused split panes while keeping `blocked` and `error` panes bright.
+
+---
+
+## Mobile Navigation & Ship Menu
+
+On narrow/phone viewports (`< 80` cols):
+- The top bar shows `[«] [‹] [Active Tab ▾] [›] [+] [»]` (no top-left hamburger clutter).
+- The bottom navigation bar gives thumb access to **`Ship ▴`**, **`Spaces`**, **`Herd`**, **`Files`**, and **`Changes`**.
+- **Re-tapping `Ship ▴`** while already on `Ship` opens the bottom-anchored **Ship Menu** with quick touch access to **Agent Board**, **Git Worktrees**, **Command Palette**, **Copy / Search**, **Settings & Theme**, **Check Updates**, and **Detach Session** (with confirmation).
+- Every dialog places its dismiss button (`Close` on mobile, `esc Close` on desktop; `Cancel` on rename/input dialogs) consistently in the lower-right footer bar.
