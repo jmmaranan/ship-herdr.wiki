@@ -44,4 +44,4 @@ copy_files = [".env", ".env.local"]
 setup_cmd = "npm ci"
 ```
 
-First-time `setup_cmd` execution requires explicit interactive confirmation and is pinned by SHA-256 hash in `ship`'s local trust store so modified hooks re-prompt automatically.
+First-time `setup_cmd` execution requires explicit interactive confirmation and is pinned by SHA-256 hash in `ship`'s local trust store so modified hooks re-prompt automatically. On local repositories, `.ship.toml` must live inside the repository — symlinks pointing outside the repository are ignored.
