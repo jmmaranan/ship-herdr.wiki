@@ -101,12 +101,18 @@ Checks performed:
 Recover interrupted coding agents after a machine reboot or `herdr-core` restart:
 
 ```sh
-# Install Claude Code's SessionStart hook (~/.claude/settings.json)
-ship hook install claude            # supports --dry-run, uninstall, status
+# Install native OSC 7577 resume hooks (supports --dry-run, uninstall, status)
+ship hook install all               # installs for installed agents (skips missing config dirs)
+ship hook install claude            # ~/.claude/settings.json (SessionStart)
+ship hook install antigravity       # alias: agy; ~/.gemini/config/hooks.json (SessionStart + PreInvocation)
+ship hook install codex             # ~/.codex/hooks.json + [features] hooks = true in config.toml
+ship hook status
 
 # Emit signed OSC 7577 report (when $OSC7577_TOKEN is set) + ship.resume_* labels
 ship resume-emit --agent claude --session <id> -- claude --resume <id>
 ship resume-emit --from-claude-hook
+ship resume-emit --from-agy-hook
+ship resume-emit --from-codex-hook
 
 # Resume interrupted panes in a running ship session (Layer 2 fallback)
 ship resume                         # all safely resumable panes
@@ -114,8 +120,9 @@ ship resume t5t                     # one specific terminal
 ship do agent.resume --terminal t5t
 ```
 
-- **Layer 1 (`OSC 7577`):** When `$OSC7577_TOKEN` is set, `herdr-core` recovers the agent natively via `hc __resume` before `ship` even attaches.
-- **Layer 2 (Fallback):** When a kept terminal comes back at a bare shell, `ship` uses config-driven `resume_args` / `continue_args` templates (`resume_agents = "prompt"` by default, or `"auto"` / `"off"`), with a collision guard that never runs `--continue` across sibling panes sharing the same folder without exact session IDs.
+- **Layer 1 (`OSC 7577`):** When `$OSC7577_TOKEN` is set, `herdr-core` recovers the agent natively via `hc __resume` before `ship` even attaches. Hook emitters use `[agents.<key>]` `run` / `resume_args` overrides from `config.toml` when building the resume command.
+- **Codex trust prompt:** Codex hashes hooks by index in `~/.codex/config.toml` and will prompt you to trust the new hook on next launch (and may prompt to re-trust remaining hooks if uninstalling shifts later `SessionStart` entries).
+- **Layer 2 (Fallback & Visibility):** When a kept terminal comes back at a bare shell, `ship` marks interrupted panes with a `↻` badge in SPACES, HERD, pane headers, and `ship ls`, and recovers them via config-driven `resume_args` / `continue_args` templates (`resume_agents = "prompt"` by default, or `"auto"` / `"off"`), with a collision guard that never runs `--continue` across sibling panes sharing the same folder without exact session IDs.
 
 ---
 
