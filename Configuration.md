@@ -14,7 +14,7 @@ icon_style = "unicode"        # "unicode", "nerd", or "off"
 status_indicators = "dots"    # "dots" or "symbols"
 animate_spinner = true        # 10Hz spinner only while an agent is actively working (0 idle CPU)
 dim_inactive_panes = false    # subtly dim unfocused split panes (never dims blocked/error panes)
-graphics = "auto"             # "auto" (Kitty Graphics Protocol in local panes on Ghostty/Kitty) or "off"
+graphics = "auto"             # "auto" (local panes on Ghostty/Kitty), "all" (also inline t=d on remote SSH panes), or "off"
 
 notifications = "auto"        # "auto", "osc", "desktop", or "off"
 bell_on_alert = false
@@ -34,11 +34,13 @@ editor = ""                   # defaults to $VISUAL / $EDITOR
 
 ### Pane Graphics (Kitty Graphics Protocol)
 
-When `graphics = "auto"` (default) and `ship` runs inside an outer terminal with true color and Kitty Unicode placeholder (`U=1`) support (**Ghostty** or **Kitty**), local panes automatically support inline Kitty Graphics Protocol clients (`terminal-browser`, `yazi`, `kitten icat`, `timg`, `chafa -f kitty`). On local Linux sessions where the outer terminal shares `/dev/shm` (verified by startup probe, disabled over SSH), local panes also support confined POSIX shared-memory (`t=s`) transport for high-FPS clients like `terminal-browser` (confined to single-component, current-UID regular files in `/dev/shm`, matching direct Ghostty/Kitty behavior for programs writing to a local pane). Remote SSH panes and non-supporting host terminals stay untouched. Direct inline placements advance `ship`'s local pane cursor without altering `herdr-core`'s internal cursor state (static scrollback images also clear on detach/reattach until redrawn). Toggle live at any time via **Settings (`prefix+s`) → Pane graphics (Kitty)** or set `graphics = "off"` in `config.toml`.
+When `graphics = "auto"` (default) and `ship` runs inside an outer terminal with true color and Kitty Unicode placeholder (`U=1`) support (**Ghostty** or **Kitty**), local panes automatically support inline Kitty Graphics Protocol clients (`terminal-browser`, `yazi`, `kitten icat`, `timg`, `chafa -f kitty`). On local Linux and macOS sessions where the outer terminal shares POSIX shared memory (verified by startup probe, disabled over SSH), local panes also support confined POSIX shared-memory (`t=s`) transport for high-FPS clients like `terminal-browser` (confined to single-component, current-UID POSIX shared-memory objects, matching direct Ghostty/Kitty behavior for programs writing to a local pane).
+
+Set `graphics = "all"` to also opt in to Kitty graphics on **remote SSH panes** (`<machine>/<id>`): remote panes strictly allow **inline `t=d` payloads only** and never permit shared-memory or file-based transfers (`t=s`, `t=f`, `t=t`). Note that inline `t=d` image data travels over the SSH/Tailscale link, so high-FPS clients like `terminal-browser` can saturate slow or high-latency connections (which is why `"auto"` keeps remote panes off by default). Direct inline placements advance `ship`'s local pane cursor without altering `herdr-core`'s internal cursor state (static scrollback images also clear on detach/reattach until redrawn, while static inline images `<= 512 KiB` automatically re-upload after `$EDITOR` suspend/resume). Cycle live at any time via **Settings (`prefix+s`) → Pane graphics (Kitty)** (`auto` / `all` / `off`) or set `graphics` in `config.toml`.
 
 ### Mouse Forwarding in Mouse-Tracking Panes
 
-When `mouse = true` (default) and a running pane app enables terminal mouse tracking (`?1000`/`?1002`/`?1003` with X10, SGR `?1006`, or SGR-Pixels `?1016` — e.g. `terminal-browser`, `nvim`, `htop`, `btop`), `ship` forwards clicks, drags, wheel events, hover motion, and `Ctrl+Click` directly to the pane app instead of intercepting them for `ship` text selection or link-open. Hold **`Shift+Click` / `Shift+Drag`** to bypass forwarding and select text in `ship` as usual.
+When `mouse = true` (default) and a running pane app enables terminal mouse tracking (`?1000`/`?1002`/`?1003` with X10, SGR `?1006`, or SGR-Pixels `?1016` — e.g. `terminal-browser`, `nvim`, `htop`, `btop`), `ship` forwards clicks, drags, wheel events, hover motion, and non-link `Ctrl+Click` directly to the pane app instead of intercepting them for `ship` text selection. `Ctrl+Click` / `Alt+Click` on detected URLs, OSC 8 hyperlinks, and `file:line` references still open directly in `ship`, and **`Shift+Click` / `Shift+Drag`** bypasses forwarding to select text in `ship` as usual.
 
 ---
 
