@@ -40,7 +40,7 @@ Set `graphics = "all"` to also opt in to Kitty graphics on **remote SSH panes** 
 
 ### Mouse Forwarding in Mouse-Tracking Panes
 
-When `mouse = true` (default) and a running pane app enables terminal mouse tracking (`?1000`/`?1002`/`?1003` with X10, SGR `?1006`, or SGR-Pixels `?1016` — e.g. `terminal-browser`, `nvim`, `htop`, `btop`), `ship` forwards clicks, drags, wheel events, hover motion, and non-link `Ctrl+Click` directly to the pane app instead of intercepting them for `ship` text selection. `Ctrl+Click` / `Alt+Click` on detected URLs, OSC 8 hyperlinks, and `file:line` references still open directly in `ship`, and **`Shift+Click` / `Shift+Drag`** bypasses forwarding to select text in `ship` as usual.
+When `mouse = true` (default) and a running pane app enables terminal mouse tracking (`?9`/`?1000`/`?1002`/`?1003` with X10, UTF-8 `?1005`, SGR `?1006`, URXVT `?1015`, or SGR-Pixels `?1016` — e.g. `terminal-browser`, `nvim`, `htop`, `btop`), `ship` forwards clicks, drags, wheel events, hover motion, and non-link `Ctrl+Click` directly to the pane app instead of intercepting them for `ship` text selection. `Ctrl+Click` / `Alt+Click` on detected URLs, OSC 8 hyperlinks, and `file:line` references still open directly in `ship`, **`Shift+Click` / `Shift+Drag`** bypasses forwarding to select text in `ship`, and **`Shift+Wheel`** on non-fullscreen panes scrolls `ship`'s pane scrollback.
 
 ---
 
