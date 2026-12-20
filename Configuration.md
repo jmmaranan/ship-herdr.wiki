@@ -135,7 +135,8 @@ All bindings are configurable in `[keys]` or interactively via **`prefix+?`**.
 prefix = ["ctrl+b"]
 open_board = ["prefix+i"]
 open_launcher = ["prefix+shift+a", "prefix+t"]
-command_palette = ["prefix+ctrl+p", "prefix+space"]
+command_palette = ["prefix+ctrl+p"]
+ship_menu = ["prefix+space"]
 ```
 
-Legacy aliases `open_notifications` (migrated to `open_board`) and `open_templates` (migrated to `open_launcher`) are migrated automatically on load.
+Legacy aliases `open_notifications` (migrated to `open_board`) and `open_templates` (migrated to `open_launcher`) are migrated automatically on load. Existing auto-saved `command_palette = ["prefix+ctrl+p", "prefix+space"]` configs also migrate cleanly to `ship_menu = ["prefix+space"]` when `ship_menu` is unset.

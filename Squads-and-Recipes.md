@@ -88,6 +88,6 @@ target = 1
   ship recipe list
   ship recipe run fullstack --here --task "Implement OAuth refresh" --cwd ~/code/my-app
   ```
-- **TUI:** Open Command Palette (`prefix+Space`) and search `Recipe: fullstack`.
+- **TUI:** Open Command Palette (`prefix+ctrl+p`) and search `Recipe: fullstack`.
 
 `{{task}}` is substituted strictly as an argv element on agent panes (never shell-interpolated into raw shell commands). If `--task` is passed to a recipe with no agent pane that can accept it, `ship` fails cleanly before spawning any terminals.

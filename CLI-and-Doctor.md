@@ -26,6 +26,7 @@ ship pane layout main-left    # equalize|even-h|even-v|main-left|main-top|tiled|
 
 # Panels, drawers, notifications & agent state
 ship sidebar show --group agent --sort attention --dir desc
+ship zoom --target sidebar on   # full-width zoom SPACES/HERD (or --target drawer / pane)
 ship files open --refresh
 ship changes open
 ship changes --history          # or: ship history open
