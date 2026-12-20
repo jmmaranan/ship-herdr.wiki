@@ -28,6 +28,7 @@ ship pane layout main-left    # equalize|even-h|even-v|main-left|main-top|tiled|
 ship sidebar show --group agent --sort attention --dir desc
 ship files open --refresh
 ship changes open
+ship changes --history          # or: ship history open
 ship toast "Build passed"
 ship pin t7
 ship unread t7 --off
