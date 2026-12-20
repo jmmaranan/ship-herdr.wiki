@@ -42,6 +42,10 @@ Set `graphics = "all"` to also opt in to Kitty graphics on **remote SSH panes** 
 
 When `mouse = true` (default) and a running pane app enables terminal mouse tracking (`?9`/`?1000`/`?1002`/`?1003` with X10, UTF-8 `?1005`, SGR `?1006`, URXVT `?1015`, or SGR-Pixels `?1016` — e.g. `terminal-browser`, `nvim`, `htop`, `btop`), `ship` forwards clicks, drags, wheel events, hover motion, and non-link `Ctrl+Click` directly to the pane app instead of intercepting them for `ship` text selection. `Ctrl+Click` / `Alt+Click` on detected URLs, OSC 8 hyperlinks, and `file:line` references still open directly in `ship`, **`Shift+Click` / `Shift+Drag`** bypasses forwarding to select text in `ship`, and **`Shift+Wheel`** on non-fullscreen panes scrolls `ship`'s pane scrollback.
 
+### Local Error Logs & Crash Recovery (`SHIP_LOG_DIR`)
+
+`ship` records pre-scrubbed diagnostic errors in a rolling 256 KiB ring buffer (`errors.jsonl` / `errors.jsonl.1`) and fatal panic traces in `last-crash.md` under **`$XDG_STATE_HOME/ship-herdr/logs/`** (default `~/.local/state/ship-herdr/logs/`, permissions `0700`/`0600`). Set **`SHIP_LOG_DIR`** to override the log directory. Every entry is scrubbed on write (`$HOME`, usernames, IPv4/IPv6, remote hosts, tokens/credentials, ANSI escapes, HTML comments, and Markdown fences). On the next startup after a crash, `ship` opens the interactive **Report Issue** modal so you can inspect, edit, copy, open in browser, submit via `gh` (with confirmation), dismiss, or launch a local troubleshooting agent (`[t]`). See [**CLI & Doctor**](CLI-and-Doctor#bug--crash-reporting--local-troubleshooting-ship-report) for full `ship report` usage.
+
 ---
 
 ## Custom Agents & Overrides (`[agents.<key>]`)

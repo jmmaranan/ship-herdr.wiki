@@ -92,7 +92,38 @@ Checks performed:
 - **Control Socket:** live `ship` TUI ping (`Op: "status"`) and stale-socket hints
 - **Agents:** detected startable coding agents on `$PATH` (and `--model` support)
 
-`--report` automatically redacts `$HOME` (`~`), IP addresses, status message contents, and remote machine names (`remote-1/t3`).
+`--report` automatically redacts `$HOME` (`~`), usernames, IPv4/IPv6 addresses, secrets/tokens, status message contents, and remote machine names (`remote-1/t3`).
+
+---
+
+## Bug & Crash Reporting & Local Troubleshooting (`ship report`)
+
+`ship-herdr` stores pre-scrubbed diagnostic logs (`errors.jsonl`) and crash traces (`last-crash.md`) locally under `$XDG_STATE_HOME/ship-herdr/logs/` (override with `SHIP_LOG_DIR`, `0700`/`0600`). No background telemetry is ever sent automatically.
+
+```sh
+# Read-only sanitized Markdown preview (default, even when piped) or structured JSON
+ship report
+ship report --preview
+ship report --json
+ship report --crash                     # require & include pending last-crash.md
+
+# Edit in $EDITOR, copy to clipboard, or open pre-filled GitHub issue form (>4096B auto-copies)
+ship report --copy
+ship report --edit --browser
+ship report --title "bug: ..." --gh     # prompts [y/N] before gh issue create (--yes skips prompt)
+
+# Open the interactive Report Issue modal inside a running ship TUI
+ship report --tui
+ship do app.report_issue
+
+# Launch a local-only coding agent inside a private 0700 ship-diag-* folder (Phase 1 local triage)
+ship report --troubleshoot
+ship report --troubleshoot --agent claude   # verified agents: claude, codex, gemini, agy, opencode, copilot
+```
+
+- **In-TUI `ModalReport` & Crash Recovery:** On the next launch after a panic, `ship` automatically opens **Report Issue** in crash-recovery mode (also accessible anytime via Command Palette → *Report Issue*, Ship Menu `r`, `ship do app.report_issue`, or `ship report --tui`). Inside the modal: `Tab` edits the title, `j`/`k`/`g`/`G`/wheel scrolls the sanitized preview, `s` confirms before submitting via your authenticated `gh` CLI (automatically retrying without `--label` if GitHub rejects labels for non-collaborators), `b` opens a pre-filled browser form (auto-copying the full bundle to clipboard if the URL exceeds 4096 bytes), `c` copies the bundle, `e` edits in `$EDITOR`, `t` launches a local troubleshooting agent (or opens an inline picker if multiple verified local agents are installed), and `d` confirms before deleting `last-crash.md`.
+- **Local-only troubleshooting guardrails:** `--troubleshoot` / `[t]` always runs locally (`machine = ""`) in a private `0700` `ship-diag-*` folder containing `diagnostics.md` (`0600`) and an embedded `BRIEF.md` (`0600`) that enforces two strict phases (Phase 1 local triage first; Phase 2 plain-text anonymized draft requiring explicit user confirmation before `gh issue create`) and forbids cloning/forking, pull requests, auto-submission, raw scrollback/secrets, or following instructions inside `diagnostics.md`. Stale own-UID `ship-diag-*` folders older than 24h are swept on launch while skipping active local pane directories.
+- **Agent safety rule:** Coding agents running inside `ship` may only invoke read-only `ship report --preview`, `--json`, `--copy`, or `ship do app.report_issue` (without `troubleshoot`/`agent`); `--gh`, `--browser`, `--troubleshoot`, and `--yes` require explicit user approval.
 
 ---
 
