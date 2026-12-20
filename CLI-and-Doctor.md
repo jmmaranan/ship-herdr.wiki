@@ -118,11 +118,17 @@ ship resume-emit --from-codex-hook
 ship resume                         # all safely resumable panes
 ship resume t5t                     # one specific terminal
 ship do agent.resume --terminal t5t
+
+# Clear saved resume metadata (LastAgent, PendingResume, and hc ship.resume_* labels)
+ship resume --clear t5t             # one specific terminal
+ship resume --clear --all           # all panes with resume metadata
+ship do agent.resume_clear --terminal t5t
+ship do agent.resume_clear --all true
 ```
 
-- **Layer 1 (`OSC 7577`):** When `$OSC7577_TOKEN` is set, `herdr-core` recovers the agent natively via `hc __resume` before `ship` even attaches. Hook emitters use `[agents.<key>]` `run` / `resume_args` overrides from `config.toml` when building the resume command.
+- **Layer 1 (`OSC 7577`):** When `$OSC7577_TOKEN` is set, `herdr-core` recovers the agent natively via `hc __resume` before `ship` even attaches. Hook emitters stamp `ship.resume_shell_pid` and `ship.resume_owner_pid` and use `[agents.<key>]` `run` / `resume_args` overrides from `config.toml` when building the resume command.
 - **Codex trust prompt:** Codex hashes hooks by index in `~/.codex/config.toml` and will prompt you to trust the new hook on next launch (and may prompt to re-trust remaining hooks if uninstalling shifts later `SessionStart` entries).
-- **Layer 2 (Fallback & Visibility):** When a kept terminal comes back at a bare shell, `ship` marks interrupted panes with a `↻` badge in SPACES, HERD, pane headers, and `ship ls`, and recovers them via config-driven `resume_args` / `continue_args` templates (`resume_agents = "prompt"` by default, or `"auto"` / `"off"`), with a collision guard that never runs `--continue` across sibling panes sharing the same folder without exact session IDs.
+- **Layer 2 (Fallback & Reset):** When a kept terminal comes back at a bare shell, `ship` marks interrupted panes with a `↻` badge in SPACES, HERD, pane headers, and `ship ls`, and recovers them via config-driven `resume_args` / `continue_args` templates (`resume_agents = "prompt"` by default, or `"auto"` / `"off"`), with a collision guard that never runs `--continue` across sibling panes sharing the same folder without exact session IDs. In `"auto"` mode, label-only candidates (without saved `LastAgent` state) always prompt with the exact command instead of auto-launching. Clear stale metadata anytime with `ship resume --clear <terminal>` (or `--all`), Command Palette → *Clear resume metadata*, or Pane Menu `C`.
 
 ---
 
