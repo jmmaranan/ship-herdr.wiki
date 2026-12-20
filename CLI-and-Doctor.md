@@ -106,6 +106,7 @@ Checks performed:
 ship report
 ship report --preview
 ship report --json
+ship report --logs                      # print recent scrubbed runtime errors from errors.jsonl
 ship report --crash                     # require & include pending last-crash.md
 
 # Edit in $EDITOR, copy to clipboard, or open pre-filled GitHub issue form (>4096B auto-copies)
