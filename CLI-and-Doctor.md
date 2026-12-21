@@ -30,6 +30,7 @@ ship zoom --target sidebar on   # full-width zoom SPACES/HERD (or --target drawe
 ship files open --refresh
 ship changes open
 ship changes --history          # or: ship history open
+ship send t85 "Review ready"    # managed FIFO queue + human/slash shield (--list, --admit, --discard, --force, --immediate)
 ship toast "Build passed"
 ship pin t7
 ship unread t7 --off
@@ -70,10 +71,19 @@ Every TUI action is exposed via `ship do <command>` (inspect offline with `ship 
 ship commands
 ship do tab.new --name "Review" --argv '["claude"]' --task "Review diff" --wrap_agent true --focus false
 ship do pane.split '{"direction":"down","pane":"p3","focus":false}'
+ship do agent.send --terminal t85 --text "Round 2 ready"
+ship do agent.inbox --action list
 ship do ui.toast --message "PR ready for review"
 ```
 
 Coding agents can print the full embedded runtime guide anytime with `ship --skill`.
+
+### Managed Peer Messaging (`ship send`)
+
+`ship send [--force] [--immediate] [--admit] [--list] [--discard <id|--all>] [--json] [--] <terminal> [text]` delivers messages through a per-terminal FIFO queue (max 32 messages / 64 KiB each) with focused-pane human shielding, live `PaneVT` slash-command/picker inspection, and `Started == false` / timeout retention so peer messages never clobber an open `/model` picker or unsent draft:
+- **Unfocused / background panes** deliver immediately when idle/done; **focused panes** respect a 15s quiet window, active drafts, and slash commands/pickers (escalating unresolved slash holds to `NeedsManualAdmit` instead of blindly auto-pasting, and auto-deescalating once cleared).
+- **Headless fallback:** When no live `ship` TUI is running, `ship send` falls back directly to `herdr-core` `terminal.send` and exits non-zero with a warning if `Started == false`.
+- **Agent safety rule:** Peer coding agents must never pass `--admit`, `--force`, or `--immediate` (or `agent.inbox deliver` / `agent.send --force true --immediate true`) to bypass a human hold; report `queued`/`held` to the human and move on.
 
 ---
 

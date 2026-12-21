@@ -134,9 +134,10 @@ All bindings are configurable in `[keys]` or interactively via **`prefix+?`**.
 [keys]
 prefix = ["ctrl+b"]
 open_board = ["prefix+i"]
+open_inbox = ["prefix+shift+i"]
 open_launcher = ["prefix+shift+a", "prefix+t"]
 command_palette = ["prefix+ctrl+p"]
 ship_menu = ["prefix+space"]
 ```
 
-Legacy aliases `open_notifications` (migrated to `open_board`) and `open_templates` (migrated to `open_launcher`) are migrated automatically on load. Existing auto-saved `command_palette = ["prefix+ctrl+p", "prefix+space"]` configs also migrate cleanly to `ship_menu = ["prefix+space"]` when `ship_menu` is unset.
+Legacy aliases `open_notifications` (migrated to `open_board`) and `open_templates` (migrated to `open_launcher`) are migrated automatically on load. Existing auto-saved `command_palette = ["prefix+ctrl+p", "prefix+space"]` configs also migrate cleanly to `ship_menu = ["prefix+space"]` when `ship_menu` is unset. New defaults (`ship_menu`, `open_inbox`) automatically yield if your config already binds those keys to another action or `[[keys.command]]`.
