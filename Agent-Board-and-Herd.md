@@ -28,7 +28,7 @@ On narrow/mobile screens (`< 80` cols), the 4 columns switch to a clean 4-way se
 | `z` | **Snooze** — cycle snooze (`+15m` / `+1h` / until status changes) to suppress alerts |
 | `S` / `a` | Toggle Shelved view / All agents in Board View |
 | `/` | Live search / filter across all 4 columns (name, program, terminal ID, workspace, tab, status, message); `Enter`/`↓` focuses results, first `Esc` clears filter |
-| `*` / `p` / `u` | Pin agent (`herdr.pinned`; `p` also pins workspaces in `SPACES`) / Toggle read-unread (`herdr.seen`) |
+| `*` / `p` / `u` | Pin agent (`herdr.pinned`: `*` in Board/HERD/SPACES, `p` in HERD & SPACES) / Toggle read-unread (`herdr.seen`) |
 
 ---
 
