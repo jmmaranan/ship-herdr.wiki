@@ -33,6 +33,7 @@ ship changes --history          # or: ship history open
 ship send t85 "Review ready"    # managed FIFO queue + human/slash shield (--list, --admit, --discard, --force, --immediate)
 ship toast "Build passed"
 ship pin t7
+ship ws pin [target] [--off]    # pin/unpin workspace in SPACES PINNED focus group (or: ship pin ws [target] [--off])
 ship unread t7 --off
 ```
 

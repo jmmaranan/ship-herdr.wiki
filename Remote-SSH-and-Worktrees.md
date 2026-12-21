@@ -26,6 +26,11 @@ ship wt rm feat/auth --delete-branch
 ship wt prune
 ```
 
+### `SPACES` `PINNED` Focus Group & Worktree Clustering
+
+- **Focus Deck (`PINNED`):** Press `p` or `*` in `SPACES` (or use the `⋮` workspace menu, Command Palette → *Pin / unpin current workspace*, or `ship ws pin [target] [--off]`) to promote active workspaces into a collapsible `★ PINNED (N)` section at the top of `SPACES` (hidden when `0` spaces are pinned). Lower unpinned spaces move under a collapsible `SPACES (M)` header (local-only Focus Mode) or `LOCAL`/`<remote>` machine headers, with compact `@<machine>` tags on remote pinned spaces. `1`–`9` quick-jump (`ModeNavigate` and `prefix+1..9`) follows top-to-bottom visual order (`PINNED` first); CLI/RPC indices (`ship ws select <N>`) stay in storage order for script stability.
+- **Worktree Clustering (`w`):** Linked git worktrees sharing `(Machine, CommonDir)` automatically cluster below their open main checkout with a compact 1-cell `↳` prefix (or under a collapsible orphan `⎇ <repo> (N)` header when no main checkout is open). Single standalone worktrees and extra non-worktree spaces (monorepo subdirectories, duplicate checkouts) remain standalone in manual order. `PINNED` takes precedence over clustering. Press `w` in `SPACES` (or Command Palette → *Toggle SPACES worktree clustering*) to toggle clustering; dragging a clustered parent moves its linked worktrees together.
+
 ### Global Worktree Defaults (`config.toml`)
 
 ```toml
