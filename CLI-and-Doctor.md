@@ -13,15 +13,20 @@ ship status
 ship focus t7
 ship focus alert
 
-# Spawn tabs, splits & workspaces (supports --model, --task, --no-focus)
+# Spawn tabs, splits & workspaces (supports --model, --task, --no-focus, --widget, --stack)
 ship tab --no-focus --model opus claude "Audit auth middleware"
+ship tab --widget board
 ship split -v --model gpt-5.4 codex
+ship split --widget changes
+ship split --stack claude
 ship ws new ~/code/api --name api
 
-# Pane layout & management
+# Pane layout, stacking & management
 ship pane break
 ship pane move --to 2 -v
 ship pane join t7 -h
+ship pane stack [pane] [--target <pane>]
+ship pane unstack [pane] [-v|-h]
 ship pane layout main-left    # equalize|even-h|even-v|main-left|main-top|tiled|rotate|cycle
 
 # Panels, drawers, notifications & agent state

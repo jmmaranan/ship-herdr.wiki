@@ -79,7 +79,19 @@ command = "go test ./..."
 split = "horizontal"
 ratio = 0.70
 target = 1
+
+# Optional: stack a pane into the same tile as a clickable mini-tab header,
+# or mount a built-in widget ("spaces"|"herd"|"files"|"changes"|"board") as a pane:
+[[recipe.tabs.panes]]
+name = "Changes"
+widget = "changes"
+split = "stack"
+target = 1
 ```
+
+### Pane Widgets & BSP Stack Panes
+
+Any built-in widget (`spaces`, `herd`, `files`, `changes`, `board`) can be opened as a regular tab or split pane via `[[recipe.tabs.panes]]` (`widget = "..."`), the Launcher (`prefix+t`), `ship tab --widget <kind>`, or `ship split --widget <kind>`. Any terminal or widget panes can also be stacked inside a single tile with clickable mini-tab headers (`split = "stack"`, `ship split --stack`, `ship pane stack`/`unstack`, or the Pane Menu `prefix+.` → `[+Stack]`, `[Next]`/`[Prev]`, `[u Unstack]`).
 
 ### Running Recipes
 

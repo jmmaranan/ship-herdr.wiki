@@ -133,11 +133,16 @@ All bindings are configurable in `[keys]` or interactively via **`prefix+?`**.
 ```toml
 [keys]
 prefix = ["ctrl+b"]
-open_board = ["prefix+i"]
+toggle_spaces = ["prefix+w"]
+toggle_herd = ["prefix+a"]
+toggle_files = ["prefix+f"]
+toggle_changes = ["prefix+d"]
+toggle_board = ["prefix+i"]
 open_inbox = ["prefix+shift+i"]
 open_launcher = ["prefix+shift+a", "prefix+t"]
 command_palette = ["prefix+ctrl+p"]
 ship_menu = ["prefix+space"]
+pane_menu = ["prefix+."]
 ```
 
-Legacy aliases `open_notifications` (migrated to `open_board`) and `open_templates` (migrated to `open_launcher`) are migrated automatically on load. Existing auto-saved `command_palette = ["prefix+ctrl+p", "prefix+space"]` configs also migrate cleanly to `ship_menu = ["prefix+space"]` when `ship_menu` is unset. New defaults (`ship_menu`, `open_inbox`) automatically yield if your config already binds those keys to another action or `[[keys.command]]`.
+Legacy aliases `workspace_picker` → `toggle_spaces`, `focus_herd` → `toggle_herd`, `open_board` / `open_notifications` → `toggle_board`, and `open_templates` → `open_launcher` migrate automatically on load without overriding explicit unbinds (`[]`) or custom bindings. Existing auto-saved `command_palette = ["prefix+ctrl+p", "prefix+space"]` configs also migrate cleanly to `ship_menu = ["prefix+space"]` when `ship_menu` is unset. New defaults (`ship_menu`, `open_inbox`, `pane_menu`) automatically yield if your config already binds those keys to another action or `[[keys.command]]`. Custom non-prefix direct bindings also fire inside focused docks (except during drawer filter input) and return focus cleanly to the terminal.
