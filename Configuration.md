@@ -143,6 +143,17 @@ open_launcher = ["prefix+shift+a", "prefix+t"]
 command_palette = ["prefix+ctrl+p"]
 ship_menu = ["prefix+space"]
 pane_menu = ["prefix+."]
+stack_next = ["prefix+]", "prefix+}"]
+stack_prev = ["prefix+{"]
 ```
 
-Legacy aliases `workspace_picker` → `toggle_spaces`, `focus_herd` → `toggle_herd`, `open_board` / `open_notifications` → `toggle_board`, and `open_templates` → `open_launcher` migrate automatically on load without overriding explicit unbinds (`[]`) or custom bindings. Existing auto-saved `command_palette = ["prefix+ctrl+p", "prefix+space"]` configs also migrate cleanly to `ship_menu = ["prefix+space"]` when `ship_menu` is unset. New defaults (`ship_menu`, `open_inbox`, `pane_menu`) automatically yield if your config already binds those keys to another action or `[[keys.command]]`. Custom non-prefix direct bindings also fire inside focused docks (except during drawer filter input) and return focus cleanly to the terminal.
+Legacy aliases `workspace_picker` → `toggle_spaces`, `focus_herd` → `toggle_herd`, `open_board` / `open_notifications` → `toggle_board`, and `open_templates` → `open_launcher` migrate automatically on load without overriding explicit unbinds (`[]`) or custom bindings. Existing auto-saved `command_palette = ["prefix+ctrl+p", "prefix+space"]` configs also migrate cleanly to `ship_menu = ["prefix+space"]` when `ship_menu` is unset. New defaults (`ship_menu`, `open_inbox`, `pane_menu`, `stack_next`, `stack_prev`) automatically yield per spec if your config already binds those keys to another action or `[[keys.command]]`. Custom non-prefix direct bindings also fire inside focused docks (except during drawer filter input) and return focus cleanly to the terminal.
+
+### Unified Pane & Dock Controls
+
+- **`prefix+x` / `q`:** Hides focused outer docks (`SPACES`/`HERD`, `FILES`/`CHANGES`) without killing background terminals, and closes tab-tiled `PaneWidget` leaves without a kill confirm modal (closing the last pane of the last tab in a workspace still prompts for **Close Workspace** confirmation instead of silently deleting the workspace).
+- **`prefix+r` & `prefix+Shift+H/J/K/L`:** Resizes the focused outer dock in screen-space directions (honoring `panel_orientation` and `panel_swapped`, clamping to drag bounds, and preserving dock focus on `Esc`/`Enter`/`q`) or swaps dock sides along the dock axis.
+- **`prefix+]` / `}` (`stack_next`) & `prefix+{` (`stack_prev`):** Cycles tabs inside focused BSP **Stack** tiles and outer docks (`SPACES ↔ HERD`, `FILES ↔ CHANGES`), including when triggered via the Command Palette.
+- **`prefix+z` / `prefix+h/j/k/l`:** Zooms the focused pane or outer dock everywhere. Directional focus from the edge of a zoomed tab pane crosses into adjacent visible outer docks while keeping `tab.Zoomed` enabled; leaving a zoomed outer dock immediately focuses the restored neighbor pane.
+- **`m` / `v` parity:** Both `m` and `v` toggle Split/Tabbed layout on outer docks and inside dock `⋮` menus (`left:machines` uses `M`; menus also include `b` Swap, `o` Orient, and `x` Close). Inside tab-tiled `PaneWidget`s, `m`/`v` toast instead of mutating outer dock layout, and `Tab`/`Backtab` cycles the BSP stack without flipping outer dock tabs.
+- **Guards:** Terminal-only actions (`copy_mode`, `search_scrollback`, `edit_scrollback`, `clear_pane`, `paste_image`, `keep_toggle`) and tab-only actions (`break_pane`, `move_pane`, `cycle_pane_layout`) toast safely and preserve focus on docks/widgets (`prefix+Shift+P` still renames agents in `HERD`).
