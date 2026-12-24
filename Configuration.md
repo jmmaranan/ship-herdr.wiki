@@ -110,6 +110,7 @@ Top-level session recovery options in `config.toml` (also editable in **Settings
 resume_agents = "prompt"    # "prompt" (default), "auto" (staggered), or "off"
 resume_delay_ms = 150       # stagger delay between auto-resumed agents (0..5000 ms)
 ```
+Built-in `pi` configures `continue_args = ["--continue"]` as the sole-pane Layer 2 fallback when no exact session file/ID is known (and `--session <file|id>` when available via `ship hook install pi` / `--from-pi-hook`, honoring `[agents.pi]` `run` / `resume_args` overrides). For Pi `>= 1.11`, native `OSC 7577` handles Layer 1 while the managed extension provides Layer 2 `hc` labels.
 
 ---
 

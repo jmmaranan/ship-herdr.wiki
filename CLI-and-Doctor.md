@@ -156,6 +156,7 @@ ship hook install all               # installs for installed agents (skips missi
 ship hook install claude            # ~/.claude/settings.json (SessionStart)
 ship hook install antigravity       # alias: agy; ~/.gemini/config/hooks.json (SessionStart + PreInvocation)
 ship hook install codex             # ~/.codex/hooks.json + [features] hooks = true in config.toml
+ship hook install pi                # ~/.pi/agent/extensions/ship-resume.ts (or $PI_CODING_AGENT_DIR/extensions/ship-resume.ts)
 ship hook status
 
 # Emit signed OSC 7577 report (when $OSC7577_TOKEN is set) + ship.resume_* labels
@@ -163,6 +164,7 @@ ship resume-emit --agent claude --session <id> -- claude --resume <id>
 ship resume-emit --from-claude-hook
 ship resume-emit --from-agy-hook
 ship resume-emit --from-codex-hook
+ship resume-emit --from-pi-hook
 
 # Resume interrupted panes in a running ship session (Layer 2 fallback)
 ship resume                         # all safely resumable panes
@@ -178,6 +180,7 @@ ship do agent.resume_clear --all true
 
 - **Layer 1 (`OSC 7577`):** When `$OSC7577_TOKEN` is set, `herdr-core` recovers the agent natively via `hc __resume` before `ship` even attaches. Hook emitters stamp `ship.resume_shell_pid` and `ship.resume_owner_pid` and use `[agents.<key>]` `run` / `resume_args` overrides from `config.toml` when building the resume command.
 - **Codex trust prompt:** Codex hashes hooks by index in `~/.codex/config.toml` and will prompt you to trust the new hook on next launch (and may prompt to re-trust remaining hooks if uninstalling shifts later `SessionStart` entries).
+- **Pi (`>= 1.11` and older):** Pi `>= 1.11` emits `OSC 7577` natively and consumes `OSC7577_TOKEN` at startup before extensions load, so the managed `ship-resume.ts` extension adds Layer 2 `hc` `ship.resume_*` labels without duplicate `OSC 7577` reports (while older Pi versions receive both Layer 1 and Layer 2). Run `/reload` inside a live `pi` pane to arm immediately. The extension does not clear on `session_shutdown` (since Pi sends `reason: "quit"` on `SIGTERM`/`SIGHUP` reboots); instead, `ship` clears Layer 2 when `pi` exits to a bare shell or is confirmed replaced directly under the shell.
 - **Layer 2 (Fallback & Reset):** When a kept terminal comes back at a bare shell, `ship` marks interrupted panes with a `↻` badge in SPACES, HERD, pane headers, and `ship ls`, and recovers them via config-driven `resume_args` / `continue_args` templates (`resume_agents = "prompt"` by default, or `"auto"` / `"off"`), with a collision guard that never runs `--continue` across sibling panes sharing the same folder without exact session IDs. In `"auto"` mode, label-only candidates (without saved `LastAgent` state) always prompt with the exact command instead of auto-launching. Clear stale metadata anytime with `ship resume --clear <terminal>` (or `--all`), Command Palette → *Clear resume metadata*, or Pane Menu `C`.
 
 ---
